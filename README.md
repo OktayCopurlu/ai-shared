@@ -12,6 +12,9 @@ One folder, four tools. Edit here, every agent picks it up:
 - **Agents** — custom agent modes (`agents/`)
 - **References** — shared checklists skills pull from (`references/`)
 - **Self-evolution** — scheduled jobs that mine PR feedback, local sessions, and research (`self-evolution/`)
+- **Weekly work journal** — Tuesday 09:30 private goal-linked reports in `~/oktay-goals`, including Confluence (`self-evolution/jobs/weekly-work-journal/`). Job configs support `enabled: false`; PR-feedback mining is disabled.
+
+The journal sets `isolate_dirty_target: false` so reports stay in its local workspace even when that workspace is a dirty Git checkout. Other jobs retain automatic dirty-checkout isolation.
 
 ## Quick start
 
@@ -74,7 +77,7 @@ That's it. All four tools now read from this repo.
 │   └── jobs/
 │       ├── self-evolution-from-pr-feedback/ # Weekly on-frontend PR feedback mining
 │       │   ├── command.md          # Autonomous PR feedback self-evolution workflow
-│       │   ├── job.json            # Monday 10:00 scheduler + model config
+│       │   ├── job.json            # Disabled; Tuesday 09:30 scheduler + model config
 │       │   └── run-log.jsonl       # Run history and dedupe state
 │       ├── self-evolution-from-copilot-sessions/ # Local Copilot session mining
 │       │   ├── command.md          # Privacy-safe session self-evolution workflow

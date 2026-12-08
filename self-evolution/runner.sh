@@ -24,6 +24,7 @@ MODEL=$(jq -r '.model' "$JOB_FILE")
 VARIANT=$(jq -r '.variant // empty' "$JOB_FILE")
 TIMEOUT=$(jq -r '.timeout // 900' "$JOB_FILE")
 ALWAYS_ISOLATE=$(jq -r '.always_isolate // false' "$JOB_FILE")
+ISOLATE_DIRTY_TARGET=$(jq -r 'if has("isolate_dirty_target") then .isolate_dirty_target else true end' "$JOB_FILE")
 ROTATION_FILE="$JOB_DIR/rotation.json"
 RUNNER_LOG="$JOB_DIR/logs/runner.log"
 LOCK_DIR="$JOB_DIR/logs/.runner.lock"
@@ -105,6 +106,10 @@ prepare_run_environment() {
   export SELF_EVOLUTION_POLICY_PATH="$AUTOMATION_DIR/policy.md"
   export SELF_EVOLUTION_RUN_LOG_PATH="$SOURCE_RUN_LOG"
   export SELF_EVOLUTION_HISTORY_PATH="$SOURCE_RUN_LOG"
+
+  if [[ "$ISOLATE_DIRTY_TARGET" == "false" ]]; then
+    return 0
+  fi
 
   if ! git -C "$SOURCE_CHECKOUT" rev-parse --show-toplevel >/dev/null 2>&1; then
     return 0
@@ -214,6 +219,12 @@ else
   MESSAGE="Run ID: $RUN_ID"
 fi
 
+if [[ -n "${2:-}" ]]; then
+  MESSAGE="$MESSAGE
+
+Explicit run request: $2"
+fi
+
 if ! prepare_run_environment; then
   exit 1
 fi
@@ -222,6 +233,15 @@ fi
 echo "$(date -u +%Y-%m-%dT%H:%M:%SZ) START run=$RUN_ID job=$JOB_NAME focus=${FOCUS:-none} isolated=$USED_TEMP_WORKTREE" >> "$RUNNER_LOG"
 
 # ─── Build OpenCode args ─────────────────────────────────────────────
+if jq -e '.prevent_idle_sleep == true' "$JOB_FILE" >/dev/null; then
+  /usr/bin/caffeinate -is -w "$$" &
+fi
+
+if jq -e 'has("mcp_servers")' "$JOB_FILE" >/dev/null; then
+  JOB_CONFIG_CONTENT=$(python3 "$AUTOMATION_DIR/job_config.py" "$JOB_FILE")
+  export OPENCODE_CONFIG_CONTENT="$JOB_CONFIG_CONTENT"
+fi
+
 if [[ -n "$COMMAND_NAME" ]]; then
   ARGS=(opencode run --command "$COMMAND_NAME" --dir "$RUN_DIR" --model "$MODEL")
   [[ -n "$VARIANT" ]] && ARGS+=(--variant "$VARIANT")
@@ -229,10 +249,14 @@ if [[ -n "$COMMAND_NAME" ]]; then
 elif [[ -f "$COMMAND_FILE" ]]; then
   ARGS=(opencode run --dir "$RUN_DIR" --model "$MODEL" --file "$COMMAND_FILE")
   [[ -n "$VARIANT" ]] && ARGS+=(--variant "$VARIANT")
-  ARGS+=("$MESSAGE")
+  ARGS+=(-- "$MESSAGE")
 else
   echo "ERROR: No command_name in job.json and no command.md found" >&2
   exit 1
+fi
+
+if jq -e '.required_read_tools | length > 0' "$JOB_FILE" >/dev/null; then
+  ARGS=(python3 "$AUTOMATION_DIR/job_run.py" "$JOB_FILE" "${ARGS[@]:0:2}" --format json "${ARGS[@]:2}")
 fi
 
 # ─── Execute with timeout (perl fork+alarm) ──────────────────────────

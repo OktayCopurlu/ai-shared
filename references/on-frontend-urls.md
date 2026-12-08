@@ -2,7 +2,7 @@
 
 Repository-specific URL and preview authentication conventions for on-frontend work only.
 
-Last updated: 2026-07-24
+Last updated: 2026-12-08
 
 Scope: Use this reference only when working in the `on-frontend` repo or another repo whose current PRs/workflows confirm the same host patterns. Do not treat it as a cross-repo default.
 
@@ -10,13 +10,17 @@ Scope: Use this reference only when working in the `on-frontend` repo or another
 
 - **Local dev**: `http://localhost:5050`
 - **Production**: `https://www.on.com`
+- **Shop staging**: `https://on-shop.stg.int.on.com`
+- **Storybook staging**: `https://on-ui.stg.int.on.com`
 - **Shop preview**: `https://on-shop-<PR_NUMBER>.stg.int.on.com`
 - **Storybook preview**: `https://on-ui-<PR_NUMBER>.stg.int.on.com/?path=/story/<story-id>`
-- **Preview auth**: Use the Cloudflare Access flow below
+- **Staging and preview auth**: Cloudflare Access / On Okta with an `@on-running.com` account; not HTTP Basic Auth. See the automation flow below.
+
+Use `on-shop.stg.int.on.com` for staging browser checks, reference links, and PR comparison links. Treat `www-staging.on.com` as a legacy host. The staging shop host is defined in `helm/values-gcp-staging.yaml` and `.github/workflows/cd-on-shop.yml`.
 
 ## Cloudflare Zero Trust Staging (`*.stg.int.on.com`)
 
-Shop and Storybook previews sit behind Cloudflare Access (Zero Trust), not HTTP basic auth:
+Shop and Storybook staging and previews sit behind Cloudflare Access (Zero Trust), not HTTP basic auth:
 
 - **Shop host pattern**: `https://on-shop-<PR_NUMBER>.stg.int.on.com/...`
 - **Storybook host pattern**: `https://on-ui-<PR_NUMBER>.stg.int.on.com/...`

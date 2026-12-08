@@ -1,0 +1,22 @@
+{
+  "label": "com.ai-shared.weekly-work-journal",
+  "description": "Private weekly goal-linked work journal from GitHub, Jira, Confluence, Slack, Calendar, and meeting notes.",
+  "enabled": true,
+  "target_dir": "~/oktay-goals",
+  "isolate_dirty_target": false,
+  "model": "github-copilot/gpt-6.1-sol",
+  "timeout": 3600,
+  "mcp_servers": ["com.atlassian/mcp", "slack", "google-calendar", "google-drive"],
+  "required_read_tools": ["slack_slack_search_public", "google-drive_search_files", "google-calendar_list_events"],
+  "prevent_idle_sleep": true,
+  "network_probe_urls": [
+    "https://mcp.slack.com/mcp",
+    "https://drivemcp.googleapis.com/mcp/v1",
+    "https://calendarmcp.googleapis.com/mcp/v1",
+    "https://mcp.atlassian.com/v2/mcp",
+    "https://api.githubcopilot.com"
+  ],
+  "schedule": [
+    { "weekday": 2, "hour": 9, "minute": 30 }
+  ]
+}

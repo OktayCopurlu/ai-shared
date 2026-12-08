@@ -141,6 +141,13 @@ if [[ -d "$AI/self-evolution/jobs" ]]; then
     [[ -f "$job_file" ]] || continue
 
     label=$(jq -r '.label' "$job_file")
+    if [[ "$(jq -r 'if has("enabled") then .enabled else true end' "$job_file")" == "false" ]]; then
+      launchctl unload "$AGENTS_DIR/${label}.plist" 2>/dev/null || true
+      rm -f "$AGENTS_DIR/${label}.plist"
+      echo "  Disabled: $job_name"
+      continue
+    fi
+
     target_dir=$(jq -r '.target_dir' "$job_file" | sed "s|~|$HOME|")
 
     echo "  Job: $job_name (label: $label)"

@@ -2,6 +2,8 @@
 *.log
 *.tmp
 *.swp
+__pycache__/
+*.py[cod]
 .secrets
 .profile/
 .playwright-mcp/
