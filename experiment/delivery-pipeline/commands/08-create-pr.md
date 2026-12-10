@@ -14,9 +14,9 @@ This phase may perform necessary git/PR operations only. Do not modify source co
 
 ## Skill References
 
-Use `git-workflow` for local branch/commit/push behavior and `github-mcp` for PR operations when available. Use the `git-workflow` PR Description Template exactly: optional Preview/Jira links at the top, `### Description`, optional `### Verification`, `### Test Instructions`, and optional `### Note`. Do not add extra standalone sections such as AC Coverage, Key Changes, Risks, Tests, QA, or UI Validation unless the target repo already documents them as its PR contract.
+Use `git-workflow` for local branch/commit/push behavior and `github-mcp` for PR operations when available. Follow its PR body contract: optional Preview/Jira links at the top, `### Description`, `### Test Instructions`, and actionable `### Note` only when needed. Omit Verification unless explicitly requested by the user or required by the target repo's documented template. Do not add extra standalone sections such as AC Coverage, Key Changes, Risks, Tests, QA, or UI Validation unless the target repo already documents them as its PR contract.
 
-Preserve PR evidence from the local verdict artifacts only. Fold AC coverage, test evidence, QA evidence, UI validation evidence, known gaps, preview links, and spec gaps into the allowed template sections as concise reviewer-facing evidence. Do not include CI/lint/typecheck/test command summaries in the PR body; CI runs tests, and reviewer-visible evidence should come from artifacts, preview/baseline links, screenshots, reproductions, or linked specs. Do not include AI-assistant attribution in commit messages, PR text, or generated artifacts.
+Use local verdict artifacts as the source for validation claims, not as a report to paste into the PR. Derive numbered Test Instructions with concrete links, required setup, actions, and observable expected results; do not require baseline comparisons by default. Keep detailed AC coverage and test/QA/UI validation reports in the artifacts. Include only review-relevant limitations or spec gaps in Note. Do not include routine test counts, CI/lint/typecheck/build summaries, command logs, or browser-tool failure reports in the PR body. Do not include AI-assistant attribution in commit messages, PR text, or generated artifacts.
 
 ## Inputs
 
@@ -37,7 +37,7 @@ Read:
 4. Create a clear commit if needed. Do not amend unless explicitly instructed by the run state or human input.
 5. Push the branch.
 6. Create a PR with a reviewer-friendly title and a body that follows the `git-workflow` template exactly.
-7. Include artifact-backed AC coverage, test evidence, QA evidence, UI validation evidence, known gaps, and spec gaps only inside the allowed template sections.
+7. Turn artifact-backed scenarios into followable test steps rather than validation reports; include actionable review limitations only when needed.
 8. Request the configured automated review if available.
 9. Record PR metadata.
 
@@ -47,7 +47,7 @@ Read:
 - Only ticket-relevant files are staged and committed; unrelated generated noise or formatting churn is excluded.
 - PR body evidence is copied from artifacts only; missing evidence is listed as a gap, not invented.
 - PR body follows the `git-workflow` template sections exactly and does not include command-summary sections.
-- AC coverage, tests, QA, UI validation, known gaps, and preview information are included when available inside the allowed sections.
+- Test Instructions provide concrete links, required setup, numbered actions, and expected results; detailed validation reports remain in artifacts.
 - Commit messages and PR text contain no AI-assistant attribution.
 - `pr/metadata.json` includes URL/number and any preview/deployment details found.
 - Unsafe git/auth/remote state returns `blocked` with exact human action needed.

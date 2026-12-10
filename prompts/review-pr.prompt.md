@@ -156,7 +156,21 @@ To switch variants:
 
 ### Verdict: Pass | Pass with notes | Fail
 [Summary of blocking issues, if any]
+
+### Kısa özet
+[Standalone, plain-language answer to: "Rapor çok uzun; bana önemli kısımları özetleyebilir misin?"]
 ```
+
+### Closing summary rules
+
+- Always end the final response with this short summary, after all detailed sections, evidence, and links. Nothing follows it.
+- Write it in the user's language; translate the heading when appropriate.
+- Assume the user reads only this section. State the overall conclusion and what, if anything, needs to happen before merge without requiring them to read above.
+- Use one short verdict sentence and up to 3 concise bullets, normally 60–120 words total. If more decision-critical findings exist, include them rather than hiding them to meet the length target.
+- Prioritize concrete bugs, meaningful risks, missing requirements, and unresolved questions that affect the merge decision. Explain the practical impact and the next action; keep file/line references only when they help locate the issue.
+- Do not repeat tables, minor suggestions, routine successful checks, recovery attempts, tracking payloads, or variant-by-variant results. Mention these topics only when they reveal an important issue or a validation gap that materially limits confidence.
+- Distinguish "no important issues found" from "important behavior could not be verified". Do not turn incomplete validation into an unconditional merge recommendation.
+- If there are no important findings, say so briefly; do not pad the summary to fill the word range.
 
 ## Guardrails
 

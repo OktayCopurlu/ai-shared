@@ -14,7 +14,7 @@ This phase stages the implemented changes and requests PR creation via the `crea
 
 ## Skill References
 
-Use `git-workflow` for commit hygiene and PR body shape, and `github` for PR conventions. Use the `git-workflow` PR Description Template exactly: optional Preview/Jira links at the top, `### Description`, optional `### Verification`, `### Test Instructions`, and optional `### Note`. Do not add extra standalone sections such as AC Coverage, Key Changes, Risks, Tests, QA, or UI Validation unless the target repo already documents them as its PR contract.
+Use `git-workflow` for commit hygiene and PR body shape, and `github` for PR conventions. Follow its PR body contract: optional Preview/Jira links at the top, `### Description`, `### Test Instructions`, and actionable `### Note` only when needed. Omit Verification unless explicitly requested by the user or required by the target repo's documented template. Do not add extra standalone sections such as AC Coverage, Key Changes, Risks, Tests, QA, or UI Validation unless the target repo already documents them as its PR contract.
 
 ### Skill imports (gh-aw)
 
@@ -23,7 +23,7 @@ In gh-aw a skill that is only mentioned is not read. Import the skills above so 
 {{#runtime-import skills/git-workflow/SKILL.md}}
 {{#runtime-import skills/github/SKILL.md}}
 
-Preserve PR evidence from the local verdict artifacts only. Fold AC coverage, test evidence, QA evidence, UI validation evidence, known gaps, preview links, and spec gaps into the allowed template sections as concise reviewer-facing evidence. Do not include CI/lint/typecheck/test command summaries in the PR body; CI runs tests, and reviewer-visible evidence should come from artifacts, preview/baseline links, screenshots, reproductions, or linked specs. Do not include AI-assistant attribution in commit messages, PR text, or generated artifacts.
+Use local verdict artifacts as the source for validation claims, not as a report to paste into the PR. Derive numbered Test Instructions with concrete links, required setup, actions, and observable expected results; do not require baseline comparisons by default. Keep detailed AC coverage and test/QA/UI validation reports in the artifacts. Include only review-relevant limitations or spec gaps in Note. Do not include routine test counts, CI/lint/typecheck/build summaries, command logs, or browser-tool failure reports in the PR body. Do not include AI-assistant attribution in commit messages, PR text, or generated artifacts.
 
 ## Inputs
 
@@ -38,7 +38,7 @@ verdicts `04`-`07` under `.pipeline/verdicts/` — plus the target repository gi
 1. Verify local safety phases (`04`-`07`) have passed or are explicitly not applicable with reasons; if a required phase failed, return `blocked` instead of requesting a PR.
 2. Stage only files relevant to the ticket and verify the staged diff is in scope before committing.
 3. Create one clear commit for the staged changes. Do not amend unless explicitly instructed by the run state or human input.
-4. Compose a reviewer-friendly PR title and a body that follows the `git-workflow` template exactly, with artifact-backed AC coverage, test evidence, QA evidence, UI validation evidence, known gaps, and spec gaps folded only into the allowed template sections.
+4. Compose a reviewer-friendly PR title and body using the `git-workflow` contract. Turn artifact-backed scenarios into followable test steps rather than validation reports; include actionable review limitations only when needed.
 5. Emit the `create-pull-request` safe output with that title and body (draft as configured by the workflow). The separate safe-outputs job opens the PR; do not push or call `gh pr create`.
 6. Record the requested PR title, body, base/head branch, and draft flag locally. Note that the PR number/URL is assigned by the safe-outputs job and is not available in this run.
 
@@ -48,7 +48,7 @@ verdicts `04`-`07` under `.pipeline/verdicts/` — plus the target repository gi
 - Only ticket-relevant files are staged and committed; unrelated generated noise or formatting churn is excluded.
 - PR body evidence is copied from artifacts only; missing evidence is listed as a gap, not invented.
 - PR body follows the `git-workflow` template sections exactly and does not include command-summary sections.
-- AC coverage, tests, QA, UI validation, known gaps, and preview information are included when available inside the allowed sections.
+- Test Instructions provide concrete links, required setup, numbered actions, and expected results; detailed validation reports remain in artifacts.
 - Commit messages and PR text contain no AI-assistant attribution.
 - The `create-pull-request` safe output is emitted exactly once with the composed title and body.
 - `pr/request.json` records the requested title, body path, base/head branch, and draft flag (no fabricated URL/number).

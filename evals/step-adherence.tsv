@@ -2,6 +2,10 @@
 review-all-layers|reviewing-code|review this PR|Always run all 4 layers
 review-findings-first|reviewing-code|review this PR|start with findings ordered by severity
 git-self-review-before-pr|git-workflow|create a PR|reviewing-code.*run all 4 layers
+git-pr-action-result-steps|git-workflow|write followable PR test instructions|Write each numbered step as an action followed by an observable expected result
+git-pr-no-default-comparison|git-workflow|write test instructions for a UI change|Do not require staging/baseline comparisons by default
+git-pr-no-default-verification|git-workflow|write a concise PR description|Omit Verification unless the user explicitly requests it
+git-pr-no-validation-report|git-workflow|write a reviewer-facing PR body|Do not include routine test counts, CI/lint/typecheck/build summaries
 ui-validation-viewports|validating-ui|validate this UI change|Always test both desktop and mobile viewports
 ui-validation-visual-delta|validating-ui|validate this spacing change before PR|intended delta.*baseline
 ui-validation-experiment-overrides|validating-ui|validate this A/B test UI change|Do not guess cookie or storage keys from the experiment name

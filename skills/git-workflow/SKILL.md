@@ -52,23 +52,23 @@ Automates the full flow from local changes to a reviewed pull request.
 - For preview or Storybook links, use the current repo's real host and path format from one of these sources: the existing PR body, a recent PR in the same repo, repo docs/workflows, or a repo-specific URL reference. Do not hardcode one repo's URL pattern into this shared skill
 - Body structure (top to bottom):
   1. **Description** — One or two sentences: what changed and why
-  2. **Verification** (exceptional) — Omit by default, including for UI changes and bug fixes. Include only when the user requests it or concrete evidence is essential to explain an unusual validation result.
-  3. **Test Instructions** — Bullet list: clickable preview links, clickable design links, and brief notes on what reviewers should verify
-  4. **Note** (optional) — Temporary caveats, mock data flags, follow-up ticket links
-- Do NOT add extra standalone sections such as "Key Changes" or "Risks" by default; use the four-section body contract, and only preserve extra sections already present or documented by the current repo
+  2. **Test Instructions** — Numbered, self-contained steps a human or AI reviewer can follow: concrete action + observable expected result
+  3. **Note** (optional) — Only actionable caveats, required mock/flag setup, or follow-up links not already covered by the test steps
+- Omit Verification unless the user explicitly requests it or the current repo's documented PR template requires it. UI changes and bug fixes do not make it necessary
+- Do NOT add extra standalone sections such as "Key Changes" or "Risks" by default; preserve valid generated or user-added sections without treating them as required for new PRs
 - Do NOT include file-by-file changelogs or implementation inventories in small PRs — reviewers need intent and verification, not a duplicate of the diff
+- Keep author validation separate from reviewer instructions. Do not include routine test counts, CI/lint/typecheck/build summaries, command logs, or browser-tool failure reports in the PR body. If a validation gap materially affects review, put its impact and the remaining check in Note without claiming it passed
 - Do NOT include test commands in review instructions — CI runs tests automatically, reviewers do not need to run them locally
 - For component library changes, include a Storybook preview URL when available
-- For UI changes on an existing route, include at least one concrete baseline-vs-preview comparison link and say what reviewers should compare
-- In Test Instructions, prefer concrete clickable links and page paths over generic directions like "open Storybook" or "navigate to a PDP"
 - Keep the PR body concise and reviewer-friendly — should fit on one screen
 
-#### Verification evidence
+#### Writing Test Instructions
 
-`Verification` is exceptional, not a standard UI or bug-fix section. Add it only when the user requests it or when a concise, concrete result materially helps reviewers understand an unusual validation result. Never use it for routine browser checks, CI status, or generic test completion.
-
-- **UI change** — attach a before/after screenshot, or a short screen capture for interactions; say which viewport
-- **Bug fix** — show the failing reproduction before the fix and the same reproduction passing after, or link the new regression test
+- Start with a concrete clickable preview/page/Storybook link and any required setup: account/role, data, flag/query parameter, or viewport. Derive these from the ticket and implementation; never invent URLs, controls, or expected results
+- Write each numbered step as an action followed by an observable expected result. Name the control to use and the visible behavior to check; for non-UI changes, identify the input/request and expected output
+- Cover the changed behavior and relevant edge cases or regressions only. Replace vague directions such as "verify it works" or "confirm unaffected behavior" with specific checks
+- Do not require staging/baseline comparisons by default. Include a comparison only when the requirement or regression needs it; name the exact property or behavior to compare and provide both real links
+- Include design links only when they help check a specific visual requirement. Test Instructions must remain followable without inferring the expected behavior from the diff or another environment
 
 ### 5. Preview & Jira Links
 
@@ -124,6 +124,7 @@ Automates the full flow from local changes to a reviewed pull request.
 - Review comments resolved without corresponding commits
 - PR description promises behavior the code doesn't deliver
 - PR body includes routine `Verification` prose that duplicates test instructions or CI status
+- Test instructions require a generic staging comparison or omit actions and observable expected results
 
 ## Verification
 
@@ -135,8 +136,8 @@ Before marking the PR workflow complete:
 - [ ] Lint, type checks, and tests pass for changed files
 - [ ] Only ticket-relevant files are staged
 - [ ] Commit messages are imperative and descriptive
-- [ ] Test instructions use concrete repo-valid links and comparisons where applicable
-- [ ] PR body has Description, Test Instructions, optional Note, and Verification only when exceptional evidence is needed
+- [ ] Test instructions use concrete repo-valid links, required setup, and numbered action/expected-result steps
+- [ ] PR body has Description, Test Instructions, optional actionable Note, and no Verification unless explicitly requested or required by the repo template
 - [ ] PR is assigned and review is requested
 
 ## See Also
@@ -148,25 +149,19 @@ Before marking the PR workflow complete:
 
 ## PR Description Template
 
+Replace every placeholder with change-specific details. Add Note only for actionable caveats; add Verification only when explicitly requested or required by the repo template. Omit unavailable Preview/Jira links rather than inventing them.
+
 ```markdown
 **[Preview](<preview-url>)**
 **[Jira ticket](<jira-url>)**
 
 ### Description
 
-One or two sentences: what this PR does. Like "This PR adds a new feature" or "This PR fixes a bug".
-
-### Verification (exceptional; omit by default)
-
-Include only when requested or when a concise, concrete result materially helps reviewers understand an unusual validation result. Do not use it for routine browser checks, CI status, or generic test completion.  (if really needed; include only when necessary. skip otherwise entirely).
+<What changed and why, in one or two sentences.>
 
 ### Test Instructions
 
-- Navigate to [the affected pages](real-clickable-affected-pages-link)
-- Verify the change matches [mobile design](real-mobile-figma-link) and [desktop design](real-desktop-figma-link)
-- Confirm unaffected behavior stays the same
-
-### Note
-
-Temporary caveats, mock data, or follow-up ticket links (if really needed; include only when necessary. skip otherwise entirely).
+1. Open [the affected page](<real-preview-page-url>) with <required setup, if any>. Expect <specific starting state>.
+2. <Perform the changed interaction or request>. Expect <specific visible behavior or output>.
+3. <Exercise a relevant edge case or regression>. Expect <specific outcome>.
 ```
