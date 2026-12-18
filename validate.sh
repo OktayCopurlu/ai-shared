@@ -58,6 +58,7 @@ symlink_targets=(
   "$HOME/.github/copilot-instructions.md"
   "$HOME/.codex/instructions.md"
   "$HOME/.config/opencode/AGENTS.md"
+  "$HOME/.config/opencode/plugins/memory.ts"
   "$HOME/.gemini/config/AGENTS.md"
   "$HOME/.copilot/skills"
   "$HOME/Library/Application Support/Code/User/prompts"

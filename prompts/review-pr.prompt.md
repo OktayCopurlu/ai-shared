@@ -157,8 +157,8 @@ To switch variants:
 ### Verdict: Pass | Pass with notes | Fail
 [Summary of blocking issues, if any]
 
-### Kısa özet
-[Standalone, plain-language answer to: "Rapor çok uzun; bana önemli kısımları özetleyebilir misin?"]
+### Short Summary
+[Standalone, plain-language answer to: "The report is too long; can you summarize the important parts for me?"]
 ```
 
 ### Closing summary rules

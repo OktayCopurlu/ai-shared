@@ -39,6 +39,10 @@ link() {
   echo "  $dest -> $src"
 }
 
+# OpenCode local memory
+mkdir -p ~/.config/opencode/plugins
+link "$AI/plugins/opencode-memory/index.ts" ~/.config/opencode/plugins/memory.ts
+
 # Global instructions
 link "$AI/instructions.md" ~/.github/copilot-instructions.md
 link "$AI/instructions.md" ~/.codex/instructions.md
