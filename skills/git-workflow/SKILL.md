@@ -64,14 +64,17 @@ Automates the full flow from local changes to a reviewed pull request.
 
 #### Writing Test Instructions
 
-- Start with a concrete clickable preview/page/Storybook link and any required setup: account/role, data, flag/query parameter, or viewport. Derive these from the ticket and implementation; never invent URLs, controls, or expected results
-- Write each numbered step as an action followed by an observable expected result. Name the control to use and the visible behavior to check; for non-UI changes, identify the input/request and expected output
+- Group distinct scenarios under short headings (e.g. mobile, desktop, tracking). State required setup such as viewport, role, data or flags. If a check depends on earlier steps, say where to continue and what state to keep
+- Link directly to each test page or story with a descriptive Markdown link, including required query parameters. A Preview header plus a backticked route makes reviewers assemble the URL themselves. Never invent URLs, controls or expected results
+- Write each numbered step as an action followed by an observable expected result. Use one action per step, exact control labels and concrete outcomes. For non-UI changes, identify the input/request and expected output
+- For tracking checks, name the trigger, where to inspect events and which events or counts to expect. Include a short, copyable read-only snippet when it makes the check easier to reproduce
 - Cover the changed behavior and relevant edge cases or regressions only. Replace vague directions such as "verify it works" or "confirm unaffected behavior" with specific checks
 - Do not require staging/baseline comparisons by default. Include a comparison only when the requirement or regression needs it; name the exact property or behavior to compare and provide both real links
 - Include design links only when they help check a specific visual requirement. Test Instructions must remain followable without inferring the expected behavior from the diff or another environment
 
 ### 5. Preview & Jira Links
 
+- After creating the PR, read back the published body. If the preview URL depends on the PR number, use the generated Preview link or the repository's confirmed URL pattern to update the test steps with direct links. Preserve existing links and edits. If no URL is available, give navigation steps and flag the missing preview
 - The PR workflow often adds Preview and Jira links at the very top of the body in this format:
   ```
   **[Preview](<preview-url>)**
@@ -136,7 +139,7 @@ Before marking the PR workflow complete:
 - [ ] Lint, type checks, and tests pass for changed files
 - [ ] Only ticket-relevant files are staged
 - [ ] Commit messages are imperative and descriptive
-- [ ] Test instructions use concrete repo-valid links, required setup, and numbered action/expected-result steps
+- [ ] A human or AI reviewer can follow the published steps without assembling URLs, guessing setup or reading the diff
 - [ ] PR body has Description, Test Instructions, optional actionable Note, and no Verification unless explicitly requested or required by the repo template
 - [ ] PR is assigned and review is requested
 
@@ -161,7 +164,9 @@ Replace every placeholder with change-specific details. Add Note only for action
 
 ### Test Instructions
 
-1. Open [the affected page](<real-preview-page-url>) with <required setup, if any>. Expect <specific starting state>.
-2. <Perform the changed interaction or request>. Expect <specific visible behavior or output>.
+#### <Scenario and relevant setup; omit heading for a single scenario>
+
+1. Open [<page or story name>](<direct-preview-url>). Expect <specific starting state>.
+2. <Use the named control>. Expect <observable change>.
 3. <Exercise a relevant edge case or regression>. Expect <specific outcome>.
 ```
